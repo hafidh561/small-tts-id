@@ -1,0 +1,16 @@
+[project]
+name = "small-tts-id"
+version = "0.1.0"
+description = "Offline Indonesian text-to-speech in one zero-import Python file with hand-built weights."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+eval = ["numpy>=1.26"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["tts.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

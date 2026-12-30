@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>small-tts-id — Offline Indonesian TTS in 15 KiB</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    main {
+      width: 100%;
+      max-width: 740px;
+    }
+    header {
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.96rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.5;
+      resize: vertical;
+      font-family: inherit;
+    }
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .chip {
+      background: #0b1220;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1.05rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .stats {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    audio {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .phonemes {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+    .error {
+      color: #fda4af;
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      min-height: 1.2rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>small-tts-id</h1>
+      <p class="subtitle">
+        Offline Indonesian text-to-speech with 15,178 hand-built acoustic &amp; prosody weights (no training, zero dependencies).
+        Runs 100% locally in your browser.
+      </p>
+    </header>
+
+    <section class="card">
+      <label for="text">Indonesian Text</label>
+      <textarea id="text" spellcheck="false">Hujan sudah berhenti, dan matahari mulai bersinar kembali.</textarea>
+
+      <div class="presets">
+        <button class="chip" data-text="Hujan sudah berhenti, dan matahari mulai bersinar kembali.">Default sample</button>
+        <button class="chip" data-text="Apakah kamu tahu bahwa teknologi kecerdasan buatan di Indonesia berkembang sangat cepat pada tahun 2026?">Question &amp; digits</button>
+        <button class="chip" data-text="Dari Sabang di Pulau Weh sampai tugu nol kilometer Merauke, kekayaan budaya Nusantara sangat beragam.">Sabang to Merauke</button>
+        <button class="chip" data-text="Baju merah itu dibeli besok sore di desa sebelah, lalu mereka makan tempe goreng hangat.">E-taling vs E-pepet</button>
+      </div>
+
+      <div class="actions">
+        <button id="speakBtn" class="primary">Speak</button>
+        <button id="downloadBtn" class="secondary" disabled>Download WAV</button>
+        <span id="stats" class="stats">16 kHz mono PCM</span>
+      </div>
+
+      <div id="error" class="error"></div>
+      <audio id="player" controls></audio>
+    </section>
+
+    <section class="card">
+      <label>G2P Phoneme Preview</label>
+      <div id="phonemes" class="phonemes"></div>
+    </section>
+
+    <footer>
+      Pure client-side port of <code>tts.py</code> (~14.6 KiB Python, 0 imports).
+      Architecture adapted from <a href="https://github.com/rockyfellr/small-tts" target="_blank" rel="noreferrer">rockyfellr/small-tts</a>.
+    </footer>
+  </main>
+
+  <script src="tts.js"></script>
+  <script>
+    const textEl = document.getElementById("text");
+    const speakBtn = document.getElementById("speakBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const player = document.getElementById("player");
+    const statsEl = document.getElementById("stats");
+    const phonemesEl = document.getElementById("phonemes");
+    const errorEl = document.getElementById("error");
+
+    let currentUrl = null;
+
+    function updatePhonemes() {
+      try {
+        const list = smallTtsId.phrases(textEl.value);
+        if (!list.length) {
+          phonemesEl.textContent = "(enter Indonesian text or digits)";
+          return;
+        }
+        phonemesEl.textContent = list
+          .map(([ws, punc]) => ws.map((w) => smallTtsId.read(w)).join(" ") + punc)
+          .join("  ");
+      } catch (err) {
+        phonemesEl.textContent = "";
+      }
+    }
+
+    function synthesize(autoplay) {
+      errorEl.textContent = "";
+      updatePhonemes();
+      try {
+        const t0 = performance.now();
+        const pcm = smallTtsId.speak(textEl.value);
+        const wav = smallTtsId.makeWav(pcm);
+        const elapsed = (performance.now() - t0).toFixed(1);
+        const dur = (pcm.length / 16000).toFixed(2);
+
+        if (currentUrl) URL.revokeObjectURL(currentUrl);
+        currentUrl = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+        player.src = currentUrl;
+        downloadBtn.disabled = false;
+        statsEl.textContent = `${dur}s audio | synthesized in ${elapsed} ms | ${(wav.length / 1024).toFixed(1)} KiB WAV`;
+        if (autoplay) player.play().catch(() => {});
+      } catch (err) {
+        errorEl.textContent = err.message || String(err);
+      }
+    }
+
+    speakBtn.addEventListener("click", () => synthesize(true));
+    downloadBtn.addEventListener("click", () => {
+      if (!currentUrl) return;
+      const a = document.createElement("a");
+      a.href = currentUrl;
+      a.download = "voice-id.wav";
+      a.click();
+    });
+    textEl.addEventListener("input", updatePhonemes);
+    for (const chip of document.querySelectorAll(".chip")) {
+      chip.addEventListener("click", () => {
+        textEl.value = chip.dataset.text;
+        synthesize(true);
+      });
+    }
+
+    updatePhonemes();
+  </script>
+</body>
+</html>
